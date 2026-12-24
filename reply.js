@@ -67,9 +67,6 @@ unfoldLetter=async()=>{
  await original()
  const end=document.createElement('div');end.className='invitation'
  end.textContent=sent?'✉ 你的心意已寄出':'见字如晤，展信舒颜。\n你也有什么想对我说的吗？'
- if(!sent){
- const b=document.createElement('button');b.className='paperBtn';b.textContent='✎ 写一封回信';b.onclick=compose;end.append(b)
- }
  article.append(end)
 }
 async function compose(){
