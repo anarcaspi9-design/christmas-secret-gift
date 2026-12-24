@@ -1,0 +1,28 @@
+#post{background-image:url(2.webp);color:#59301e}
+#post h2{position:absolute;top:168px;left:42px;width:272px;line-height:30px;margin:0;text-align:center;color:#94271b;font:bold 19px/30px "Songti SC",serif}
+.inside{position:absolute;inset:224px 49px 182px;overflow:auto;scrollbar-width:thin;font:15px/1.65 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+#post.active .inside{animation:writeIn .55s ease-out}
+@keyframes writeIn{from{opacity:0;transform:translateY(15px)}}
+#closePost{left:178.5px;top:559px;font-size:16px;width:160px}
+.invitation{text-align:center;white-space:pre-line;color:#83331f;border-top:1px dashed #c48a55;padding:12px 0 4px;font-size:14px}
+.paperBtn,.row{display:block;position:static;transform:none;font:600 15px/1.3 serif;letter-spacing:1px}
+.paperBtn{margin:9px auto 4px;padding:9px 19px;background:linear-gradient(#b42e22,#8e1015);box-shadow:0 3px 5px #60170e45;outline:1px dashed #ffcf80;outline-offset:-4px;border-radius:26px}
+textarea{width:100%;height:169px;display:block;resize:none;border:0;background:repeating-linear-gradient(transparent 0 27px,#bb844444 27px 28px);font:16px/28px sans-serif;color:#482619;padding:0 3px;outline-color:#c79254}
+#signature{text-align:right;color:#95291b;font:bold 16px/26px serif}
+#note,small{display:block;font-size:12px;line-height:18px;color:#795033;text-align:center;min-height:18px}
+#send{margin-top:3px}
+#stamp{position:absolute;top:502px;width:100%;text-align:center;color:#832319;font:bold 14px serif}
+.summary,.thanks{text-align:center;color:#862516}.thanks{padding-top:24px;font:16px/1.7 serif}
+.row{width:100%;color:#613820;height:32px;border-bottom:1px dashed #cb9e68;text-align:left;text-shadow:none}
+.row span{float:right;color:#9a2b1c;font-size:14px}.row:disabled{opacity:.65}
+.body{white-space:pre-wrap;margin:10px 0}.fly{text-align:center;font-size:74px}.fly sup{font-size:31px}
+.typing #post h2{visibility:hidden}
+.typing textarea{height:152px}
+.typing .inside{top:187px;background:#ffedd5}
+
+.inside{top:220px;bottom:175px}
+textarea,.typing textarea{height:144px}
+.row{height:28px}
+.paperBtn{width:auto;height:38px;margin:6px auto 2px;padding:6px 18px}
+#post button{ -webkit-tap-highlight-color:transparent }
+.invitation button{height:42px}
