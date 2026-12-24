@@ -47,8 +47,20 @@ const draftKey=await crypto.subtle.importKey('raw',await hash('draft:'+token),'A
 const slot='post-'+auth
 let sent=false,writer='',saving=Promise.resolve()
 const mark=document.createElement('div');mark.id='stamp';mark.textContent='📮 你的心意已寄出';mark.hidden=true;$('#home').append(mark)
-function update(value){sent=value;mark.hidden=!sent}
-try{update((await api('status')).sent)}catch{}
+const quick=document.createElement('button')
+quick.id='quickReply';quick.className='paperBtn'
+quick.textContent='✎ 写一封回信'
+quick.onclick=()=>{if(!sent)compose()}
+$('#read').append(quick)
+function update(value){
+ if(!value)return
+ sent=true;mark.hidden=false
+ quick.textContent='✉ 回信已寄出'
+ quick.onclick=null
+ const invitation=$('.invitation')
+ if(invitation)invitation.textContent='✉ 你的心意已寄出'
+}
+api('status').then(r=>update(r.sent)).catch(()=>{})
 const article=$('article')
 const original=unfoldLetter
 unfoldLetter=async()=>{
