@@ -3,10 +3,32 @@ const token=location.hash.slice(1),owner=token.startsWith('admin-'),enc=new Text
 const hash=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))
 const auth=owner?token.slice(6):Array.from(await hash('reply:'+token),x=>x.toString(16).padStart(2,'0')).join('')
 async function api(path,data={}){
- const res=await fetch('https://christmas-post-2026.anarcaspi9-design.workers.dev/'+path,{method:'POST',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},body:JSON.stringify(data)})
- if(!res.ok&&res.status!==409)throw Error()
- if(res.status===409)return {duplicate:true};return res.json()
+ const bases=['https://snowpost-9c57a6.pages.dev','https://christmas-post-2026.anarcaspi9-design.workers.dev']
+ for(const base of bases){
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),8000)
+  try{
+   const res=await fetch(base+'/'+path,{method:'POST',redirect:'error',signal:controller.signal,headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},body:JSON.stringify(data)})
+   if(path==='send'&&res.status===409)return {duplicate:true}
+   if(!res.ok)continue
+   const result=await res.json()
+   if(path==='send'&&result.sent!==true)continue
+   return result
+  }catch{}finally{clearTimeout(timer)}
+ }
+ throw Error('Delivery unavailable')
 }
+function offerCopy(field,note){
+ field.disabled=false
+ const b=document.createElement('button')
+ b.id='copyReply';b.className='paperBtn';b.textContent='复制回信'
+ note.parentNode.append(b)
+ b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(field.value);note.textContent='已复制，可粘贴到备忘录保存'}
+  catch{field.focus();field.select();note.textContent='请长按选中的文字复制'}
+ }
+}
+
 const panel=document.createElement('section')
 panel.id='post';panel.inert=true
 stage.insertBefore(panel,$('#flakes'))
@@ -87,7 +109,8 @@ async function compose(){
  }catch{note.textContent='本机草稿不可用'}
  field.disabled=false
  field.onfocus=()=>{document.body.classList.add('typing');adjust()}
- field.onblur=()=>document.body.classList.remove('typing')
+ field.onblur=()=>setTimeout(()=>{if(document.activeElement!==field)document.body.classList.remove('typing')},350)
+ send.onmousedown=e=>e.preventDefault()
  field.oninput=()=>{
  const text=field.value
  saving=saving.then(async()=>{
@@ -102,9 +125,9 @@ async function compose(){
  if(!field.value.trim()){note.textContent='写点什么再寄出吧！';return}
  if(!confirm('每人可以寄一封，寄出后不能修改。确认寄出吗？'))return
  send.disabled=field.disabled=$('#closePost').disabled=true
- await saving;note.textContent='正在投递…'
- try{const r=await api('send',{text:field.value});if(r.duplicate){note.textContent='这封来信已回复，未重复寄出';$('#closePost').disabled=false;return}}catch{
- note.textContent='未确认送达，请重试';send.disabled=field.disabled=$('#closePost').disabled=false;return
+ await saving;document.getElementById('copyReply')?.remove();note.textContent='正在投递…'
+ try{const r=await api('send',{text:field.value});if(r.duplicate){update(true);send.hidden=true;offerCopy(field,note);note.textContent='这封来信已回复，未重复寄出';$('#closePost').disabled=false;return}}catch{
+ note.textContent='未确认送达，请重试或复制备份';offerCopy(field,note);send.disabled=field.disabled=$('#closePost').disabled=false;return
  }
  update(true);try{localStorage.removeItem(slot)}catch{}
  if(!reduced){

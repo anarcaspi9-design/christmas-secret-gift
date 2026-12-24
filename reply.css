@@ -28,3 +28,6 @@ textarea,.typing textarea{height:144px}
 .invitation button{height:42px}
 #read #quickReply{position:absolute;top:456px;left:50%;transform:translateX(-50%);margin:0;height:43px;min-width:142px;font-size:16px;z-index:2}
 #read.revealing #quickReply{visibility:hidden}
+#post .inside:has(#copyReply){text-align:center}
+#post .inside:has(#copyReply) .paperBtn{display:inline-block;margin:4px;padding:5px 12px}
+#post #send[hidden]{display:none}
